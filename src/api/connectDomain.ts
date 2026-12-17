@@ -20,9 +20,13 @@ export type PlanCardTone = 'white' | 'soft' | 'purple' | 'deep';
 export function planCardPresentation(
   index: number,
   total: number,
+  featuredIndexOverride?: number,
 ): { tone: PlanCardTone; featured: boolean } {
   if (total <= 0) return { tone: 'white', featured: false };
-  const featuredIndex = Math.min(Math.floor(total / 2), total - 1);
+  const featuredIndex =
+    featuredIndexOverride !== undefined && featuredIndexOverride >= 0 && featuredIndexOverride < total
+      ? featuredIndexOverride
+      : Math.min(Math.floor(total / 2), total - 1);
   const featured = index === featuredIndex;
   if (featured) return { tone: 'purple', featured: true };
   if (index === 0) return { tone: 'white', featured: false };

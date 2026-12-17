@@ -1,6 +1,5 @@
 import { SiteFooter } from '../components/SiteFooter';
 import { SiteHeader } from '../components/SiteHeader';
-import { TopBanner } from '../components/TopBanner';
 import { useSiteAudience } from '../context/SiteAudienceContext';
 import { CompaniesSection } from '../sections/CompaniesSection';
 import { ContactSection } from '../sections/ContactSection';
@@ -30,7 +29,6 @@ export function HomePage() {
 
   return (
     <div className="site-page" data-audience={audience}>
-      <TopBanner />
       <SiteHeader />
       <main className="site-main">
         <HeroSection />

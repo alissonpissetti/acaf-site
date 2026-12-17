@@ -1,5 +1,7 @@
 import { useEffect, useId, useState } from 'react';
-import { BrandLogo } from './BrandLogo';
+import { createPortal } from 'react-dom';
+import { AreaSwitch } from '../saude/AreaSwitch';
+import '../saude/saude.css';
 import { useSiteAudience } from '../context/SiteAudienceContext';
 import type { SiteAudience } from '../audience/types';
 
@@ -57,8 +59,16 @@ export function SiteHeader() {
     <header className="site-header-shell">
       <div className="site-container site-header__bar">
         <a href={`${homePath}#topo`} className="site-header__logo" aria-label="movly. by ACAF Brasil, início" onClick={closeMenu}>
-          <BrandLogo variant="purple" height={37} />
+          <img
+            className="site-header__logo-img"
+            src="/branding/movly-by-acaf-roxo.svg"
+            alt=""
+            height={37}
+            width={85}
+            decoding="async"
+          />
         </a>
+        <AreaSwitch current="bemestar" />
 
         <nav className="site-header__nav site-header__nav--desktop" aria-label="Principal">
           {navItems.map((item) => (
@@ -88,6 +98,7 @@ export function SiteHeader() {
           <MenuIcon open={menuOpen} />
         </button>
       </div>
+      <div className="area-switch-row"><AreaSwitch current="bemestar" /></div>
 
       <div id={menuId} className={`site-header__drawer${menuOpen ? ' site-header__drawer--open' : ''}`}>
         <nav className="site-header__nav site-header__nav--drawer" aria-label="Menu mobile">
@@ -106,7 +117,14 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
-      {menuOpen ? <button type="button" className="site-header__backdrop" aria-label="Fechar menu" onClick={closeMenu} /> : null}
+      {menuOpen
+        ? createPortal(
+            /* No body: o backdrop-filter do header vira bloco de contenção para position:fixed,
+               então dentro do header o backdrop cobriria só o header (e ficava sobre o drawer). */
+            <button type="button" className="site-header__backdrop" aria-label="Fechar menu" onClick={closeMenu} />,
+            document.body,
+          )
+        : null}
     </header>
   );
 }

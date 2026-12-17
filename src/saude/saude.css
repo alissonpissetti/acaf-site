@@ -1,0 +1,145 @@
+/* ===== movly. saúde — tokens da área de saúde ===== */
+[data-area='saude'] {
+  --movly-lime: #3cc6a8;          /* menta: ponto do logo, confirmações, destaques */
+  --movly-purple: #2350c8;        /* azul saúde: ações, links */
+  --movly-purple-strong: #0e2a66;
+  --movly-sky: #89b4e0;           /* céu */
+  --movly-periwinkle: #2350c8;
+  --movly-purple-deep: #0e2a66;   /* azul noite */
+  --movly-ink: #0f1e3d;           /* tinta */
+  --movly-body: #3b4a68;
+  --movly-muted: #6d7b96;
+  --movly-surface-muted: #eef4fb; /* névoa */
+  --movly-border: #dbe5f2;
+  --movly-accent-soft: rgba(35, 80, 200, 0.1);
+  --movly-gradient-diagonal: linear-gradient(135deg, #89b4e0 0%, #2350c8 60%, #0e2a66 100%);
+  --movly-gradient-hero: linear-gradient(145deg, #2a5bd6 0%, #2350c8 40%, #0e2a66 100%);
+  --movly-gradient: linear-gradient(160deg, #89b4e0 0%, #2350c8 100%);
+  --movly-gradient-cta: linear-gradient(135deg, #89b4e0 0%, #6f9be0 100%);
+  --shadow-card: 0 12px 32px rgba(14, 42, 102, 0.12);
+  --shadow-elevated: 0 24px 56px rgba(14, 42, 102, 0.18);
+  --shadow-glow-lime: 0 12px 36px rgba(60, 198, 168, 0.35);
+  background: var(--movly-surface-muted);
+}
+[data-area='saude'] .site-btn--primary { box-shadow: 0 8px 24px rgba(35, 80, 200, 0.3); }
+[data-area='saude'] .site-btn--lime { color: #0e2a66; }
+[data-area='saude'] .site-hero__title { color: #fff; }
+[data-area='saude'] .site-hero__title .saude-dot { color: var(--movly-lime); }
+[data-area='saude'] .site-hero__ring--sky { border-color: rgba(137, 180, 224, 0.35); }
+[data-area='saude'] .site-hero__ring--lime { border-color: rgba(60, 198, 168, 0.9); }
+[data-area='saude'] .site-phone { box-shadow: 0 30px 70px rgba(14, 42, 102, 0.45); }
+[data-area='saude'] .site-phone__top { background: #0e2a66; }
+[data-area='saude'] .site-portal-mock__side { background: #0e2a66; }
+[data-area='saude'] .site-step--purple .site-step__num { color: var(--movly-lime); }
+[data-area='saude'] .site-step--lime { background: var(--movly-lime); color: #0e2a66; }
+[data-area='saude'] .site-step--lime .site-step__num { color: #fff; }
+[data-area='saude'] .site-step--gradient { background: linear-gradient(160deg, #89b4e0 0%, #5f8fda 100%); }
+[data-area='saude'] .site-employees__shell { background: #fff; border: 1px solid var(--movly-border); }
+[data-area='saude'] .site-employees__ring { border-color: #89b4e0; opacity: 0.55; }
+[data-area='saude'] .site-employees__title { color: #2350c8; }
+[data-area='saude'] .site-employees .site-card { background: var(--movly-surface-muted); box-shadow: none; }
+[data-area='saude'] .site-why { background: #0e2a66; }
+[data-area='saude'] .site-why__title { color: #fff; }
+[data-area='saude'] .site-footer { background: #0e2a66; }
+[data-area='saude'] .site-footer__brand p { color: var(--movly-sky); }
+[data-area='saude'] .site-footer__col strong { color: var(--movly-lime); }
+[data-area='saude'] .site-banner strong { color: #a6f0df; }
+[data-area='saude'] .site-header-shell { background: rgba(255, 255, 255, 0.9); border-bottom-color: #dbe5f2; }
+[data-area='saude'] .site-chip--lime { color: #0e2a66; }
+
+/* Logo saúde */
+.saude-logo { display: inline-flex; align-items: flex-start; line-height: 1; }
+.saude-logo svg { display: block; flex: none; }
+.saude-logo__desc { white-space: nowrap; font-family: var(--font-body); font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
+
+/* Alternância de área */
+.area-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f1f0f6;
+  border: 1px solid var(--movly-border);
+  flex: none;
+}
+[data-area='saude'] .area-switch { background: #eef4fb; }
+.area-switch__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--movly-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.area-switch__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.area-switch__opt--bemestar .area-switch__dot { background: #8254e4; }
+.area-switch__opt--saude .area-switch__dot { background: #3cc6a8; }
+.area-switch__opt--bemestar[aria-current='page'] { background: #8254e4; color: #fff; }
+.area-switch__opt--bemestar[aria-current='page'] .area-switch__dot { background: #cbf74f; }
+.area-switch__opt--saude[aria-current='page'] { background: #2350c8; color: #fff; }
+.area-switch__opt--saude[aria-current='page'] .area-switch__dot { background: #3cc6a8; }
+.area-switch-row { display: none; }
+@media (max-width: 960px) {
+  .site-header__bar .area-switch { display: none; }
+  .area-switch-row { display: flex; justify-content: center; padding: 0 16px 12px; }
+  .area-switch-row .area-switch { width: 100%; max-width: 420px; }
+  .area-switch-row .area-switch__opt { flex: 1; justify-content: center; }
+}
+
+/* Telefone saúde */
+.saude-phone-search {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+  color: rgba(255,255,255,0.85); border-radius: 999px; padding: 9px 12px; font-size: 11px; font-weight: 600;
+}
+.saude-pro-avatar { width: 36px; height: 36px; border-radius: 50%; flex: none; }
+
+/* Header da saúde em uma linha só entre 961px e 1120px (logo saúde é mais largo que o do bem-estar) */
+@media (min-width: 961px) and (max-width: 1120px) {
+  [data-area='saude'] .site-header__bar {
+    gap: 12px 10px;
+    padding-inline: 12px;
+  }
+  [data-area='saude'] .site-header__nav--desktop {
+    flex-wrap: nowrap;
+    gap: 4px 12px;
+  }
+  [data-area='saude'] .site-header__nav--desktop .site-navlink {
+    white-space: nowrap;
+  }
+  [data-area='saude'] .site-header__bar .area-switch__opt {
+    padding: 8px 11px;
+  }
+  [data-area='saude'] .site-header__actions--desktop .site-btn--ghost {
+    padding-inline: 10px;
+  }
+  [data-area='saude'] .site-header__actions--desktop .site-btn--sm {
+    padding-inline: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  [data-area='saude'] .saude-tab-extra {
+    display: none;
+  }
+  [data-area='saude'] .site-audience-tabs {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+  }
+  [data-area='saude'] .site-audience-tabs__btn {
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    text-align: center;
+  }
+}

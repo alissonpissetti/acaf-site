@@ -318,6 +318,14 @@ img {
   line-height: 0;
 }
 
+.site-header__logo-img {
+  display: block;
+  height: 37px;
+  width: auto;
+  max-width: min(200px, 46vw);
+}
+
+
 .site-header__nav--desktop {
   display: flex;
   align-items: center;
@@ -746,27 +754,43 @@ img {
 
 /* Modalities */
 .site-modalities {
-  padding: 40px 24px 8px;
+  padding: 28px 24px 8px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 6px;
 }
 
 .site-modalities strong {
   color: var(--movly-body);
-  margin-right: 8px;
+  font-size: 13px;
+  margin-right: 4px;
 }
 
 .site-chip {
-  padding: 10px 18px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: var(--movly-surface);
   border: 1px solid var(--movly-border);
+  font: inherit;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.25;
   box-shadow: 0 1px 0 rgba(23, 20, 43, 0.04);
+}
+
+.site-chip--toggle {
+  cursor: pointer;
+  background: var(--movly-accent-soft);
+  color: var(--movly-purple-strong);
+  border-color: transparent;
+  font-weight: 700;
+  transition: filter 120ms ease;
+}
+
+.site-chip--toggle:hover {
+  filter: brightness(0.96);
 }
 
 .site-chip--lime {
@@ -1166,12 +1190,14 @@ img {
   width: 480px;
   height: 480px;
   border-radius: 50%;
-  border: 80px solid var(--movly-purple);
+  border: 80px solid rgba(130, 84, 228, 0.18);
   pointer-events: none;
+  z-index: 0;
 }
 
 .site-employees__inner {
   position: relative;
+  z-index: 1;
   max-width: var(--container);
   margin-inline: auto;
   display: flex;
@@ -1252,7 +1278,7 @@ img {
 .site-plan {
   position: relative;
   border-radius: 28px;
-  padding: 24px 22px 26px;
+  padding: 24px 12px 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1358,9 +1384,17 @@ img {
 .site-plan__amount {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(26px, 3vw, 32px);
+  font-size: 28px;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.site-plan__currency {
+  font-size: 0.62em;
+  font-weight: 500;
+  margin-right: 0.18em;
+  letter-spacing: 0;
 }
 
 .site-plan__period {
@@ -1614,6 +1648,7 @@ img {
 
 .site-contact__grid {
   position: relative;
+  z-index: 1;
   max-width: var(--container);
   margin-inline: auto;
   display: flex;
@@ -1658,12 +1693,28 @@ img {
 .site-field input,
 .site-field select,
 .site-field textarea {
+  width: 100%;
+  box-sizing: border-box;
   min-height: 52px;
   border-radius: var(--radius-sm);
   border: 1px solid #d4cfe4;
+  background-color: #fff;
+  color: var(--movly-ink);
   padding: 0 16px;
   font: inherit;
   font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.site-field select {
+  height: 52px;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a4361' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+  cursor: pointer;
 }
 
 .site-field textarea {
@@ -1781,6 +1832,15 @@ img {
 
   .site-header__menu-toggle {
     display: inline-flex;
+  }
+
+  /* Barra, linha de áreas e drawer ficam acima do backdrop (fixed, z-index 199),
+     senão o backdrop intercepta os toques nos itens do menu. */
+  .site-header__bar,
+  .area-switch-row,
+  .site-header__drawer {
+    position: relative;
+    z-index: 201;
   }
 
   .site-header__drawer {
@@ -1947,16 +2007,51 @@ img {
   }
 
   .site-why {
-    padding-block: 64px 72px;
+    padding: 56px 0 64px;
+  }
+
+  .site-why .site-container {
+    padding-inline: 16px;
+  }
+
+  .site-why__title {
+    margin-bottom: 28px;
+  }
+
+  .site-why-grid {
+    gap: 14px;
+  }
+
+  .site-why-card {
+    padding: 22px 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .site-why-card h3 {
+    font-size: 20px;
+    line-height: 1.25;
   }
 
   .site-footer {
-    padding-block: 56px 32px;
+    padding-block: 36px 28px;
+  }
+
+  .site-footer__grid {
+    gap: 28px;
   }
 
   .site-footer__top {
     flex-direction: column;
-    gap: 36px;
+    gap: 24px;
+  }
+
+  .site-footer__brand,
+  .site-footer__nav {
+    flex: 0 0 auto;
+  }
+
+  .site-footer__nav {
+    gap: 24px 16px;
   }
 }
 
@@ -2005,5 +2100,80 @@ img {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Selos das lojas, ainda em breve */
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 16px 8px 14px;
+  border-radius: 12px;
+  background: #0f0c1c;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  cursor: default;
+}
+
+.store-badge__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  text-align: left;
+}
+
+.store-badge__text small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+.store-badge__text strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+[data-area='saude'] .store-badge {
+  background: #0e2a66;
+}
+
+@media (max-width: 760px) {
+  .site-employees__ring {
+    width: 280px;
+    height: 280px;
+    border-width: 48px;
+    right: -140px;
+    top: -140px;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-faq-tabs {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .site-faq-tabs button {
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    text-align: center;
   }
 }

@@ -4,6 +4,7 @@ import { SiteAudienceProvider } from './context/SiteAudienceContext';
 import { HomePage } from './pages/HomePage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsOfUsePage } from './pages/TermsOfUsePage';
+import { SaudeHomePage } from './saude/SaudeHomePage';
 
 function SiteAudienceLayout({ children }: { children: React.ReactNode }) {
   return <SiteAudienceProvider>{children}</SiteAudienceProvider>;
@@ -22,6 +23,7 @@ export default function App() {
           </SiteAudienceLayout>
         }
       />
+      <Route path="/saude" element={<SaudeHomePage />} />
       <Route path="/termos-de-uso" element={<TermsOfUsePage />} />
       <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
       <Route path="/termos" element={<Navigate to="/termos-de-uso" replace />} />

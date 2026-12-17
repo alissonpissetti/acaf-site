@@ -1,5 +1,6 @@
 import { ArrowRightIcon } from '../components/icons';
 import { BrandLogo } from '../components/BrandLogo';
+import { StoreBadges } from '../components/StoreBadges';
 import { HeroRepasseVisual } from '../components/HeroRepasseVisual';
 import { SITE_AUDIENCE_LABELS, SITE_AUDIENCES } from '../audience/types';
 import { HERO_BY_AUDIENCE } from '../content/heroByAudience';
@@ -91,6 +92,7 @@ export function HeroSection() {
                 </a>
               ) : null}
             </div>
+            <StoreBadges />
             <p className="site-hero__acaf">{copy.acafNote}</p>
           </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchConnectPlans, formatPlanPrice, planCardPresentation } from '../api/connectDomain';
+import { fetchConnectPlans, planCardPresentation } from '../api/connectDomain';
 import type { ConnectPlan } from '../types/connectDomain';
 
 function PlanSkeleton() {
@@ -51,11 +51,16 @@ export function EmployeePlansGrid() {
   }
 
   const total = plans.length;
+  const proIndex = plans.findIndex(
+    (p) =>
+      p.id.toLowerCase() === 'connect-pro' ||
+      p.name.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'pro',
+  );
 
   return (
     <div className="site-plans-showcase" role="list" aria-label="Planos disponíveis">
       {plans.map((plan, index) => {
-        const { tone, featured } = planCardPresentation(index, total);
+        const { tone, featured } = planCardPresentation(index, total, proIndex >= 0 ? proIndex : undefined);
         return (
           <article
             key={plan.id}
@@ -71,7 +76,10 @@ export function EmployeePlansGrid() {
             {featured ? <span className="site-plan__badge">mais escolhido</span> : null}
             <h4 className="site-plan__name">{plan.name}</h4>
             <p className="site-plan__price">
-              <span className="site-plan__amount">{formatPlanPrice(plan.pricePerMonth)}</span>
+              <span className="site-plan__amount">
+                <span className="site-plan__currency">R$</span>
+                {plan.pricePerMonth.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </span>
               <span className="site-plan__period">por mês</span>
             </p>
             {plan.description ? <p className="site-plan__desc">{plan.description}</p> : null}
