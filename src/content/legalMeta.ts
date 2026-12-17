@@ -9,9 +9,18 @@ export const MOVLY_LEGAL = {
   effectiveDateLabel: '11 de novembro de 2026',
 } as const;
 
+/** Link interno (react-router) renderizado como parágrafo: before + <Link>label</Link> + after. */
+export type LegalInlineLink = {
+  before?: string;
+  label: string;
+  to: string;
+  after?: string;
+};
+
 export type LegalSection = {
   id: string;
   title: string;
   paragraphs: string[];
+  links?: LegalInlineLink[];
   list?: string[];
 };

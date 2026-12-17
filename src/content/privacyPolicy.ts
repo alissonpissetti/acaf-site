@@ -2,12 +2,15 @@ import { MOVLY_LEGAL, type LegalSection } from './legalMeta';
 
 const L = MOVLY_LEGAL;
 
+/** Revisão com exclusão de conta (/bye-bye) e prazo de guarda de 5 anos. */
+const PRIVACY_POLICY_UPDATED_LABEL = '17 de dezembro de 2026';
+
 export const PRIVACY_POLICY_TITLE = `Política de privacidade · ${L.productName}`;
 
 export const PRIVACY_POLICY_INTRO = [
   `Esta Política de Privacidade descreve como a ${L.legalName}, CNPJ ${L.cnpj}, na qualidade de controladora, trata dados pessoais no aplicativo ${L.productName}, nos portais web e nos serviços relacionados, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD) e normas aplicáveis das lojas de aplicativos (Apple App Store e Google Play).`,
   `Ao utilizar nossos serviços, você reconhece as práticas descritas aqui. Em caso de dúvidas ou exercício de direitos: ${L.privacyEmail}.`,
-  `Última atualização: ${L.effectiveDateLabel}.`,
+  `Última atualização: ${PRIVACY_POLICY_UPDATED_LABEL}.`,
 ];
 
 export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
@@ -72,6 +75,16 @@ export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
     title: '6. Prazo de guarda',
     paragraphs: [
       'Mantemos os dados pelo tempo necessário às finalidades descritas, ao cumprimento de contratos, prazos fiscais/contábeis e exercício de direitos. Depois, eliminamos ou anonimizamos quando razoável.',
+      'Exclusão de conta: quando você exclui sua conta, apagamos ou anonimizamos imediatamente nome, e-mail, CPF, telefone, senha, foto de perfil, sessões e códigos de acesso (OTP), notificações e meios de pagamento salvos (cartões e tokens). Eventual assinatura recorrente ativa tem a renovação cancelada automaticamente.',
+      'Registros de transações, pagamentos, faturas, check-ins, diárias, agendamentos de saúde e repasses a parceiros são mantidos de forma anonimizada por até 5 (cinco) anos, para cumprimento de obrigações fiscais e contábeis (art. 16 da LGPD) e para prevenção a fraudes e resolução de disputas. Após esse prazo, são eliminados.',
+    ],
+    links: [
+      {
+        before: 'Veja como excluir sua conta e o que é mantido em ',
+        label: 'sejamovly.com/bye-bye',
+        to: '/bye-bye',
+        after: '.',
+      },
     ],
   },
   {
@@ -81,12 +94,24 @@ export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
       'Confirmação da existência de tratamento e acesso aos dados.',
       'Correção de dados incompletos, inexatos ou desatualizados.',
       'Anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade.',
+      'Eliminação dos dados pessoais e exclusão da conta, ressalvadas as hipóteses de guarda do art. 16 da LGPD.',
       'Portabilidade, quando aplicável.',
       'Informação sobre compartilhamento e recusa de consentimento quando esta for a base.',
       'Revogação do consentimento, quando aplicável, sem afetar tratamentos anteriores.',
       'Petição à Autoridade Nacional de Proteção de Dados (ANPD).',
     ],
-    paragraphs: [`Para exercer direitos, envie e-mail para ${L.privacyEmail} com identificação e descrição do pedido. Responderemos nos prazos legais.`],
+    paragraphs: [
+      `Para exercer direitos, envie e-mail para ${L.privacyEmail} com identificação e descrição do pedido. Responderemos nos prazos legais.`,
+      `Exclusão da conta: pelo app, em Minha conta → Excluir minha conta (exclusão e anonimização imediatas), ou pela web, sem precisar do app, com atendimento em até 15 dias.`,
+    ],
+    links: [
+      {
+        before: 'Para solicitar a exclusão pela web, acesse ',
+        label: 'a página de exclusão de conta',
+        to: '/bye-bye',
+        after: '.',
+      },
+    ],
   },
   {
     id: 'criancas',

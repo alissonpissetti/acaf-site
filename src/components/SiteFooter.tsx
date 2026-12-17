@@ -55,6 +55,7 @@ export function SiteFooter({ area = 'bemestar' }: { area?: 'bemestar' | 'saude' 
           <span className="site-footer__legal-links">
             <Link to={"/termos-de-uso" + legalQuery}>Termos de uso</Link>
             <Link to={"/politica-de-privacidade" + legalQuery}>Privacidade</Link>
+            <Link to={"/bye-bye" + legalQuery}>Excluir conta</Link>
           </span>
         </div>
       </div>

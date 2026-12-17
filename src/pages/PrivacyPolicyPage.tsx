@@ -20,6 +20,7 @@ export function PrivacyPolicyPage() {
         ...s,
         paragraphs: s.paragraphs.map((p) => p.replace(', operada em parceria com a ACAF Brasil no ecossistema de academias', '')),
         list: s.list?.filter((item) => !item.startsWith('ACAF Brasil')),
+        links: s.links?.map((link) => ({ ...link, to: link.to + '?de=saude' })),
       }))
     : PRIVACY_POLICY_SECTIONS;
 
